@@ -116,6 +116,10 @@ All exposed entities are `read_only`. The cooktop API in SmartThings doesn't pro
 - Energy (artificial culculation based on the burners levels)
   - `sensor.cooktop_energy`
 
+## Polling frequency
+
+The cooktop status is requested from SmartThings every 7 seconds. Between 23:00 and 07:00 (Home Assistant local time) it is requested every 60 seconds while the cooktop is off, so turning it on at night can take up to a minute to show. Once a poll sees the cooktop on, polling returns to every 7 seconds.
+
 ## Tested devices
 
 - Samsung NZ64B5046KK 
